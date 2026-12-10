@@ -1,0 +1,82 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * STUDENT WORK: the 2D-array model behind the provided graphical simulator.
+ * board[r][c] is 0 when unvisited; 1,2,... is the visit number.
+ * The first move may be ANY square. Later moves must be legal knight moves.
+ * The knight does not revisit squares. An OPEN tour (no return-to-start) counts.
+ */
+public class KnightTourGame {
+    public static final String READY = "READY";
+    public static final String IN_PROGRESS = "IN PROGRESS";
+    public static final String STUCK = "STUCK";
+    public static final String COMPLETE = "TOUR COMPLETE";
+
+    private final int size;
+    private final int[][] board;
+    private final List<KnightPosition> path = new ArrayList<>();
+
+    public KnightTourGame(int size) {
+        if (size < 1 || size > 12) throw new IllegalArgumentException("Board must be 1..12");
+        this.size = size;
+        this.board = new int[size][size];
+    }
+
+    public int getSize() { return size; }
+    public int getMoveCount() { return path.size(); }
+    public KnightPosition getCurrent() { return path.isEmpty() ? null : path.get(path.size() - 1); }
+    public List<KnightPosition> getPath() {
+        return Collections.unmodifiableList(new ArrayList<>(path));
+    }
+    public int[][] snapshot() {
+        int[][] result = new int[size][size];
+        for (int r = 0; r < size; r++) System.arraycopy(board[r], 0, result[r], 0, size);
+        return result;
+    }
+    public void reset() {
+        for (int r = 0; r < size; r++) {
+            for (int c = 0; c < size; c++) board[r][c] = 0;
+        }
+        path.clear();
+    }
+
+    /** TODO 1 (3 points): bounds, unvisited, and knight L-shaped movement.
+     *  With an empty path, any in-bounds square is a legal first move. */
+    public boolean isLegalMove(int row, int col) {
+        return false;
+    }
+
+    /** TODO 2 (3 points): if legal, mark its visit number and append to path.
+     *  Return true on success; invalid moves must NOT change the game. */
+    public boolean move(int row, int col) {
+        return false;
+    }
+
+    /** TODO 3 (2 points): undo the last move and allow that square to be reused.
+     *  Return false if no move exists; don't clear any earlier visits. */
+    public boolean undo() {
+        return false;
+    }
+
+    /** TODO 4 (2 points): list all currently legal destinations in ROW-MAJOR
+     *  order (row 0, left-to-right, then row 1, ...). No duplicates. */
+    public List<KnightPosition> legalMoves() {
+        return new ArrayList<>();
+    }
+
+    /** TODO 5 (2 points): exactly one of READY / IN PROGRESS / STUCK /
+     *  TOUR COMPLETE. Check complete BEFORE testing for a stuck knight. */
+    public String getStatus() {
+        return READY;
+    }
+
+    /** TODO 6 (3 points): try importing a route. Each coordinate must be a
+     *  legal next move, starting from an EMPTY board. Invalid input must leave
+     *  the CURRENT board unchanged. A valid empty route clears the board.
+     *  Hint: validate on a temporary KnightTourGame first. */
+    public boolean playRoute(List<KnightPosition> route) {
+        return false;
+    }
+}
