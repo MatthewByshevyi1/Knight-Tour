@@ -10,6 +10,18 @@ public final class KnightPosition {
         this.col = col;
     }
 
+    public int getCol() {
+        return col;
+    }
+
+    public int getRow() {
+        return row;
+    }
+
+    public int[] getCord() {
+        return new int[]{row,col};
+    }
+
     @Override public boolean equals(Object obj) {
         if (this == obj) return true;
         if (!(obj instanceof KnightPosition)) return false;
