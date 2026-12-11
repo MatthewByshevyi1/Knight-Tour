@@ -42,8 +42,8 @@ public class KnightTourGame {
             for (int c = 0; c < size; c++) board[r][c] = 0;
         }
         path.clear();
-        currentPos[0] = 0;
-        currentPos[1] = 0;
+        currPos[0] = 0;
+        currPos[1] = 0;
     }
 
     /** TODO 1 (3 points): bounds, unvisited, and knight L-shaped movement.
@@ -52,9 +52,13 @@ public class KnightTourGame {
         if (row < 0 || row > size-1 || col < 0 || col > size-1) {
             return false;
         }
-        //Is this not just board[row][col] != 0?
-        if (path.contains(new KnightPosition(row, col))) {
+        
+        if (board[row][col] != 0) {
             return false;
+        }
+
+        if (path.isEmpty()) {
+            return true;
         }
         
         if ( Math.abs(currPos[0] - row) == 2 && Math.abs(currPos[1] - col) == 1 ) {
@@ -73,9 +77,11 @@ public class KnightTourGame {
             return false;
         }
 
+        board[row][col] = path.size() + 1;
+
         path.add(new KnightPosition(row,col));
-        currentPos[0] = row;
-        currentPos[1] = col; 
+        currPos[0] = row;
+        currPos[1] = col; 
         return true;
     }
 
@@ -86,7 +92,13 @@ public class KnightTourGame {
             return false;
         }
 
+        KnightPosition last = path.get(path.size()-1);
+        board[last.getRow()][last.getCol()] = 0;
+
         path.remove(path.size()-1);
+        currPos[0] = path.get(path.size()-1).getRow();
+        currPos[1] = path.get(path.size()-1).getCol();
+
         return true;
     }
 
@@ -95,11 +107,21 @@ public class KnightTourGame {
     public List<KnightPosition> legalMoves() {
         List<KnightPosition> moves = new ArrayList<>();
 
-        for (int r = 0; r < size; r++) {
-            for (int c = 0; c < size; c++) {
-                if (!path.contains(new KnightPosition(r, c))) {
-                    moves.add(new KnightPosition(r, c));
-                }
+        moves.add(new KnightPosition(currPos[0]-2, currPos[1]-1));
+        moves.add(new KnightPosition(currPos[0]-2, currPos[1]+1));
+        moves.add(new KnightPosition(currPos[0]-1, currPos[1]+2));
+        moves.add(new KnightPosition(currPos[0]-1, currPos[1]-2));
+        moves.add(new KnightPosition(currPos[0]+1, currPos[1]+2));
+        moves.add(new KnightPosition(currPos[0]+1, currPos[1]-2));
+        moves.add(new KnightPosition(currPos[0]+2, currPos[1]+1));
+        moves.add(new KnightPosition(currPos[0]+2, currPos[1]-1));
+
+        for (int i = 0; i < moves.size(); i++) {
+            KnightPosition k = moves.get(i);
+
+            if (!isLegalMove(k.getRow(),k.getCol())) {
+                moves.remove(k);
+                i--;
             }
         }
 
@@ -115,7 +137,7 @@ public class KnightTourGame {
         if(path.size() == size * size){
             return COMPLETE;
         }
-        if(legalMoves.isEmpty()){
+        if(legalMoves().isEmpty()){
             return STUCK;
         }
         return IN_PROGRESS;
@@ -126,6 +148,27 @@ public class KnightTourGame {
      *  the CURRENT board unchanged. A valid empty route clears the board.
      *  Hint: validate on a temporary KnightTourGame first. */
     public boolean playRoute(List<KnightPosition> route) {
-        return false;
+        reset();
+
+        int time = 0;
+        for (KnightPosition k : route) {
+            if (time == 0) {
+                if (legalMoves().contains(k)) {
+                    move(k.getRow(),k.getCol());
+                }
+                else {
+                    return false;
+                }
+            }
+
+            if (isLegalMove(k.getRow(),k.getCol())) {
+                move(k.getRow(),k.getCol());
+            }
+            else {
+                reset();
+                return false;
+            }
+        }
+        return true;
     }
 }
