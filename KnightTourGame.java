@@ -42,18 +42,17 @@ public class KnightTourGame {
             for (int c = 0; c < size; c++) board[r][c] = 0;
         }
         path.clear();
+        currentPos[0] = 0;
+        currentPos[1] = 0;
     }
 
     /** TODO 1 (3 points): bounds, unvisited, and knight L-shaped movement.
      *  With an empty path, any in-bounds square is a legal first move. */
     public boolean isLegalMove(int row, int col) {
-        if (row < 0 || row > size-1) {
+        if (row < 0 || row > size-1 || col < 0 || col > size-1) {
             return false;
         }
-        if (col < 0 || col > size-1) {
-            return false;
-        }
-
+        //Is this not just board[row][col] != 0?
         if (path.contains(new KnightPosition(row, col))) {
             return false;
         }
@@ -75,13 +74,15 @@ public class KnightTourGame {
         }
 
         path.add(new KnightPosition(row,col));
+        currentPos[0] = row;
+        currentPos[1] = col; 
         return true;
     }
 
     /** TODO 3 (2 points): undo the last move and allow that square to be reused.
      *  Return false if no move exists; don't clear any earlier visits. */
     public boolean undo() {
-        if (path.size() == 0) {
+        if (path.isEmpty()) {
             return false;
         }
 
@@ -108,7 +109,16 @@ public class KnightTourGame {
     /** TODO 5 (2 points): exactly one of READY / IN PROGRESS / STUCK /
      *  TOUR COMPLETE. Check complete BEFORE testing for a stuck knight. */
     public String getStatus() {
-        return READY;
+        if(path.isEmpty()){
+            return READY;
+        }
+        if(path.size() == size * size){
+            return COMPLETE;
+        }
+        if(legalMoves.isEmpty()){
+            return STUCK;
+        }
+        return IN_PROGRESS;
     }
 
     /** TODO 6 (3 points): try importing a route. Each coordinate must be a
