@@ -61,10 +61,9 @@ public class KnightTourGame {
             return true;
         }
         
-        if ( Math.abs(currPos[0] - row) == 2 && Math.abs(currPos[1] - col) == 1 ) {
-            return true;
-        }
-        else if ( Math.abs(currPos[0] - row) == 1 && Math.abs(currPos[1] - col) == 2 ) {
+        int rowChange = Math.abs(currPos[0] - row);
+        int colChange = Math.abs(currPos[1] - col);
+        if((rowChange == 2 && colChange == 1) || (rowChange == 1 && colChange == 2){
             return true;
         }
         return false;
@@ -92,10 +91,9 @@ public class KnightTourGame {
             return false;
         }
 
-        KnightPosition last = path.get(path.size()-1);
+        KnightPosition last = path.remove(path.size()-1);
         board[last.getRow()][last.getCol()] = 0;
 
-        path.remove(path.size()-1);
         currPos[0] = path.get(path.size()-1).getRow();
         currPos[1] = path.get(path.size()-1).getCol();
 
