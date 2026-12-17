@@ -43,8 +43,16 @@ public class KnightTourMain {
         JButton reset = new JButton("Reset");
         reset.addActionListener(e -> { game.reset(); refresh.run(); board.repaint(); });
         JButton solve = new JButton("Solve Route");
-        solve.addActionListener(e -> { \\implement 
-            });
+        solve.addActionListener(e -> { 
+            List<KnightPosition> solution = game.solveRoute();
+            if (solution == null) {
+                JOptionPane.showMessageDialog(frame,"No complete tour could be found from the current position.");
+            } else {
+                game.playRoute(solution);
+            }
+            refresh.run();
+            board.repaint();
+        });
         JButton load = new JButton("Load route");
         load.addActionListener(e -> {
             JFileChooser chooser = new JFileChooser("data");
