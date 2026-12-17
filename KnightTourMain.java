@@ -42,6 +42,9 @@ public class KnightTourMain {
         undo.addActionListener(e -> { game.undo(); refresh.run(); board.repaint(); });
         JButton reset = new JButton("Reset");
         reset.addActionListener(e -> { game.reset(); refresh.run(); board.repaint(); });
+        JButton solve = new JButton("Solve Route");
+        solve.addActionListener(e -> { \\implement 
+            });
         JButton load = new JButton("Load route");
         load.addActionListener(e -> {
             JFileChooser chooser = new JFileChooser("data");
@@ -65,7 +68,7 @@ public class KnightTourMain {
         });
         JCheckBox hint = new JCheckBox("Show legal moves", true);
         hint.addActionListener(e -> board.setShowLegal(hint.isSelected()));
-        controls.add(undo); controls.add(reset); controls.add(load); controls.add(save); controls.add(hint);
+        controls.add(undo); controls.add(reset); controls.add(solve); controls.add(load); controls.add(save); controls.add(hint);
         frame.add(controls, BorderLayout.NORTH);
         frame.add(board, BorderLayout.CENTER);
         frame.add(status, BorderLayout.SOUTH);
