@@ -147,16 +147,17 @@ public class KnightTourGame {
         KnightTourGame test = new KnightTourGame(size);
 
         for (KnightPosition k : route) {
-            if (!test.move(k.getRow(),k.getCol())) {
+        if (k == null || !test.move(k.getRow(),k.getCol())) {
                 return false;
             }
         }
 
         reset();
 
+        int[][] copy = test.snapshot();
         for (int r = 0; r < size; r++) {
             for (int c = 0; c < size; c++) {
-                board[r][c] = test.snapshot()[r][c];
+                board[r][c] = copy[r][c];
             }
         }
 
@@ -173,5 +174,79 @@ public class KnightTourGame {
         }
 
         return true;
+    }
+
+    public List<KnightPosition> solveRoute() {
+        KnightTourGame solver = new KnightTourGame(size);
+        
+        int[][] currboard = this.snapshot();
+        for (int r = 0; r < size; r++) {
+            for (int c = 0; c < size; c++) {
+                solver.board[r][c] = currboard[r][c];
+            }
+        }
+        solver.path.addAll(this.path);
+        solver.currPos[0] = this.currPos[0];
+        solver.currPos[1] = this.currPos[1];
+
+        if (solver.recSolve()) {
+            return solver.getPath();
+        }
+        return null;
+    }
+
+    private boolean recSolve() {
+        if (path.size() == size * size)
+            return true;
+
+        List<KnightPosition> moves = sortedMoves();
+
+        for (KnightPosition k : moves) {
+            move(k.getRow(),k.getCol());
+
+            if (recSolve())
+                return true;
+
+            undo();
+        }
+
+        return false;
+    }
+
+    private List<KnightPosition> sortedMoves() {
+        List<KnightPosition> possible = legalMoves();
+        int[] possibleNums = new int[possible.size()];
+
+        for (int i = 0; i < possible.size(); i++) {
+            KnightPosition k = possible.get(i);
+            
+            move(k.getRow(),k.getCol());
+            possibleNums[i] = legalMoves().size();
+            
+            undo();
+        }
+
+        for (int i = 0; i < possible.size() - 1; i++) {
+            int minIndex = i;
+    
+            for (int j = i + 1; j < possible.size(); j++) {
+                if (possibleNums[minIndex] > possibleNums[j])
+                    minIndex = j;
+            }
+    
+            if (minIndex == i)
+                continue;
+
+            KnightPosition tempK = possible.get(minIndex);
+            int tempN = possibleNums[minIndex];
+
+            possible.set(minIndex,possible.get(i));
+            possibleNums[minIndex] = possibleNums[i];
+
+            possible.set(i,tempK);
+            possibleNums[i] = tempN;
+        }
+
+        return possible;
     }
 }
