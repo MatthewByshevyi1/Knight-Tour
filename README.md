@@ -30,7 +30,7 @@ Nothing changed when I tried to undo on the empty board. When undoing after a fe
 
 - Load `partial_5.txt`, `invalid_5.txt`, `duplicate_5.txt`, and `data_full_5.txt`; confirm failed imports leave the current board unchanged.
 
-
+Loading in the data_full_5 loaded in a fully complete route on the 5x5 board, the invalid_5 resulted in a error message about it failing, and it left the board unchanged. Then the duplicate_5 also failed, showed an error message and didn't change the board, and partial_5 correctly loaded in only 4 moves in the text file.
 
 - Status for READY, IN PROGRESS, STUCK, and TOUR COMPLETE (if the sample full tour works).
 
@@ -46,7 +46,7 @@ Explain what you implemented, why it is substantial, and how you tested it. If y
 We implemented a solver that can solve the board and it uses a method recSolve() which is recursive to look for possible routes and then if its a dead end it can undo to look for another route. It also has logic of prioritizing moves with the least amount of moves possible after it which is found in the sortedMoves(). This solver is not just a solver but also has a button UI which when clicked by the user gives a solution to them on the board. This allows the user to learn how to solve the game when they get stuck. Testing consisted of changing the size of the board and making sure that the solver was able to find a route that worked.
 
 ## Partner contributions (if applicable)
-Describe specifically what each partner designed, implemented, and tested. Both students should understand the core.
+Me and Kuba both worked on the 6 main methods in class together, and finished them there. Then today, or rather on Wednesday we hopped on a call and used screensharing so that I could work on the extension and he could offer ideas and how to fix code, allowing us to complete it relatively quickly, so we had roughly equal amounts of work.
 
 ## Sources / academic integrity
-Cite any permitted reference material or external resource. AI-generated code and previously completed projects are not permitted; the supplied starter is allowed.
+We didn't really use any outside sources, for most of the code, like for example something like the added button we just looked through the code already there and just copied it to make another button. However, we did search stuff up to learn more about the knight's tour and also Warnsdorff's rule so that we could complete the extension, and found this wikipedia page which explained it pretty well: https://en.wikipedia.org/wiki/Knight%27s_tour.
